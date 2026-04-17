@@ -1,0 +1,5 @@
+namespace {{ project_name }}.Repository.Implementations;
+
+public partial class {{ entity.name }}Repository
+{
+}

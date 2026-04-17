@@ -1,0 +1,5 @@
+namespace {{ project_name }}.Api.Controllers;
+
+public partial class {{ entity.name }}Controller
+{
+}

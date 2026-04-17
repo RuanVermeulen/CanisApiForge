@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Canis.Core", "Canis.Core\Canis.Core.csproj", "{5FA263C0-795F-4498-971F-BD5922E0037B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Canis.Desktop", "Canis.Desktop\Canis.Desktop.csproj", "{0366F956-65D9-4BED-8F67-B349470EF298}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Canis.Cli", "Canis.Cli\Canis.Cli.csproj", "{F5FBDC6E-30AB-4BCF-9581-70F7F27BFAF7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5FA263C0-795F-4498-971F-BD5922E0037B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FA263C0-795F-4498-971F-BD5922E0037B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FA263C0-795F-4498-971F-BD5922E0037B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FA263C0-795F-4498-971F-BD5922E0037B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0366F956-65D9-4BED-8F67-B349470EF298}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0366F956-65D9-4BED-8F67-B349470EF298}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0366F956-65D9-4BED-8F67-B349470EF298}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0366F956-65D9-4BED-8F67-B349470EF298}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5FBDC6E-30AB-4BCF-9581-70F7F27BFAF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5FBDC6E-30AB-4BCF-9581-70F7F27BFAF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5FBDC6E-30AB-4BCF-9581-70F7F27BFAF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5FBDC6E-30AB-4BCF-9581-70F7F27BFAF7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

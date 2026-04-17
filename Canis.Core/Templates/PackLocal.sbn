@@ -1,0 +1,28 @@
+# Pack-Local.ps1
+# Packs the shared library projects into the local-packages folder so the
+# remainder of the solution can restore and build against them.
+# Run this script once after generation, and again whenever you change the
+# Data, Domain or Contracts projects.
+
+$ErrorActionPreference = "Stop"
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+$OutputDir = Join-Path $ScriptDir "local-packages"
+
+Write-Host "Packing {{ project_name }}.Data..."
+dotnet pack "$ScriptDir\src\{{ project_name }}.Data\{{ project_name }}.Data.csproj" `
+    --configuration Release `
+    -o "$OutputDir"
+
+Write-Host "Packing {{ project_name }}.Domain..."
+dotnet pack "$ScriptDir\src\{{ project_name }}.Domain\{{ project_name }}.Domain.csproj" `
+    --configuration Release `
+    -o "$OutputDir"
+
+Write-Host "Packing {{ project_name }}.Contracts..."
+dotnet pack "$ScriptDir\src\{{ project_name }}.Contracts\{{ project_name }}.Contracts.csproj" `
+    --configuration Release `
+    -o "$OutputDir"
+
+Write-Host ""
+Write-Host "Done. Local packages are in: $OutputDir"
+Write-Host "You can now build or run the solution."

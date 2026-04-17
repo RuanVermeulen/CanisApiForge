@@ -1,0 +1,4 @@
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.EntityFrameworkCore;
+global using {{ project_name }}.Data.Context;
+global using {{ project_name }}.Data.Entities;

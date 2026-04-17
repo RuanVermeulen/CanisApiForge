@@ -1,0 +1,5 @@
+namespace {{ project_name }}.Data.Context;
+
+public partial class {{ project_name }}DbContext
+{
+}

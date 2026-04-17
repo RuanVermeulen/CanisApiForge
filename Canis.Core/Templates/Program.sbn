@@ -1,0 +1,23 @@
+namespace {{ project_name }}.Api;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+        builder.Services.AddControllers();
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
+        builder.Services.AddApplicationServices(builder.Configuration);
+
+        WebApplication app = builder.Build();
+
+        app.UseSwagger();
+        app.UseSwaggerUI();
+
+        app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+        app.MapControllers();
+        app.Run();
+    }
+}

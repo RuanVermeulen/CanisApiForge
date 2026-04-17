@@ -1,0 +1,11 @@
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using {{ project_name }}.Api.DependencyInjection;
+global using {{ project_name }}.Contracts.Mappings;
+global using {{ project_name }}.Contracts.Requests;
+global using {{ project_name }}.Contracts.Responses;
+global using {{ project_name }}.Data.Context;
+global using {{ project_name }}.Domain.DTOs;
+global using {{ project_name }}.Domain.Interfaces;
+global using {{ project_name }}.Repository.Implementations;
+global using {{ project_name }}.Services.Implementations;

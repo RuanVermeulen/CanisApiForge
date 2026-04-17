@@ -1,0 +1,5 @@
+global using Riok.Mapperly.Abstractions;
+global using {{ project_name }}.Data.Entities;
+global using {{ project_name }}.Domain.DTOs;
+global using {{ project_name }}.Domain.Interfaces;
+global using {{ project_name }}.Domain.Mappings;

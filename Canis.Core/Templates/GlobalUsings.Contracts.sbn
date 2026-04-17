@@ -1,0 +1,5 @@
+global using Riok.Mapperly.Abstractions;
+global using {{ project_name }}.Contracts.Mappings;
+global using {{ project_name }}.Contracts.Requests;
+global using {{ project_name }}.Contracts.Responses;
+global using {{ project_name }}.Domain.DTOs;

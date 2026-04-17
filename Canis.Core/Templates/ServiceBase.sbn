@@ -1,0 +1,5 @@
+namespace {{ project_name }}.Services.Implementations;
+
+public partial class {{ entity.name }}Service
+{
+}

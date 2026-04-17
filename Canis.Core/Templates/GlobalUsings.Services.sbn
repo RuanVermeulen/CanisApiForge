@@ -1,0 +1,2 @@
+global using {{ project_name }}.Domain.DTOs;
+global using {{ project_name }}.Domain.Interfaces;

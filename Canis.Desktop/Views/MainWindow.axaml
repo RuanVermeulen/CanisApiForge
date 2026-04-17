@@ -1,0 +1,182 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Canis.Desktop.ViewModels"
+        xmlns:models="using:Canis.Desktop.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="600"
+        x:Class="Canis.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Canis Back End Generator"
+        Width="760" Height="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Panel>
+        <Grid Margin="20" RowDefinitions="*,Auto">
+
+        <!-- Setup Screen -->
+        <StackPanel Grid.Row="0"
+                    IsVisible="{Binding IsSetupVisible}"
+                    Spacing="12"
+                    VerticalAlignment="Center"
+                    MaxWidth="520"
+                    HorizontalAlignment="Center">
+
+            <TextBlock Text="Canis Back End Generator"
+                       FontSize="24" FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="Connection String"/>
+            <TextBox Text="{Binding ConnectionString}"
+                     PlaceholderText="Server=...;Database=...;"/>
+
+            <TextBlock Text="Project Name"/>
+            <TextBox Text="{Binding ProjectName}"
+                     PlaceholderText="e.g. Sales"/>
+
+            <TextBlock Text="Output / Solution Folder"/>
+            <TextBox Text="{Binding OutputPath}"
+                     PlaceholderText="/path/to/output"/>
+
+            <TextBlock Text="Reference Strategy" Margin="0,8,0,0"/>
+            <ComboBox ItemsSource="{Binding ReferenceStrategies}"
+                      SelectedItem="{Binding SelectedReferenceStrategy}"
+                      HorizontalAlignment="Stretch"/>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12"
+                        HorizontalAlignment="Center"
+                        Margin="0,20,0,0">
+                <Button Content="Create New Project"
+                        Command="{Binding CreateNewProjectCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        Width="180" Height="40"/>
+                <Button Content="Open Existing Project"
+                        Command="{Binding OpenExistingProjectCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        Width="180" Height="40"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Entity Selection Screen -->
+        <Grid Grid.Row="0"
+              IsVisible="{Binding IsEntitySelectionVisible}"
+              RowDefinitions="Auto,*,Auto">
+
+            <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+                <TextBlock Text="Entity Selection"
+                           FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="Choose searchable entities and entities to exclude from generation."
+                           Foreground="Gray"/>
+            </StackPanel>
+
+            <Border Grid.Row="1"
+                    BorderBrush="Gray" BorderThickness="1"
+                    CornerRadius="4">
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding Tables}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:TableSelectionModel">
+                                <Border Padding="12,8" BorderBrush="LightGray" BorderThickness="0,0,0,1">
+                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding TableName}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="14"/>
+                                        <CheckBox Grid.Column="1"
+                                                  IsChecked="{Binding IsSearchable}"
+                                                  Content="Searchable"
+                                                  Margin="0,0,12,0"/>
+                                        <CheckBox Grid.Column="2"
+                                                  IsChecked="{Binding IsExcluded}"
+                                                  Content="Exclude"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        Spacing="12"
+                        HorizontalAlignment="Center"
+                        Margin="0,12,0,0">
+                <Button Content="Back"
+                        Command="{Binding BackToSetupCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        Width="120" Height="40"/>
+                <Button Content="Generate"
+                        Command="{Binding GenerateCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        Width="120" Height="40"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Summary Screen -->
+        <Grid Grid.Row="0"
+              IsVisible="{Binding IsSummaryVisible}"
+              RowDefinitions="Auto,*,Auto">
+
+            <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+                <TextBlock Text="Generation Summary"
+                           FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="Gray"/>
+            </StackPanel>
+
+            <Border Grid.Row="1"
+                    BorderBrush="Gray" BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="16">
+                <TextBlock Text="{Binding SummaryText}"
+                           FontFamily="Consolas,Courier New,monospace"
+                           FontSize="13"
+                           TextWrapping="Wrap"/>
+            </Border>
+
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        Spacing="12"
+                        HorizontalAlignment="Center"
+                        Margin="0,12,0,0">
+                <Button Content="Back to Setup"
+                        Command="{Binding BackToSetupCommand}"
+                        Width="140" Height="40"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Status Bar (setup + entity screens only) -->
+        <Border Grid.Row="1" Margin="0,12,0,0" Padding="8"
+                CornerRadius="4"
+                IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding StatusMessage}"
+                       TextWrapping="Wrap"
+                       FontSize="13"/>
+        </Border>
+
+    </Grid>
+
+    <!-- Busy overlay -->
+    <Panel IsVisible="{Binding IsBusy}"
+           Background="#88000000">
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Spacing="16">
+            <ProgressBar IsIndeterminate="True"
+                         Width="240"/>
+            <TextBlock Text="{Binding BusyMessage}"
+                       Foreground="White"
+                       FontSize="14"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Panel>
+
+</Panel>
+</Window>

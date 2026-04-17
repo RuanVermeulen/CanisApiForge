@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\{{ project_name }}.Repository\{{ project_name }}.Repository.csproj" />
+{{- if is_local_nuget }}
+    <PackageReference Include="{{ project_name }}.Domain" Version="1.0.0-local" />
+{{- else }}
+    <ProjectReference Include="..\{{ project_name }}.Domain\{{ project_name }}.Domain.csproj" />
+{{- end }}
+  </ItemGroup>
+
+</Project>

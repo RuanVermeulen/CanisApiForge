@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+{{- if is_local_nuget }}
+    <IsPackable>true</IsPackable>
+    <PackageId>{{ project_name }}.Domain</PackageId>
+    <Version>1.0.0-local</Version>
+{{- end }}
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Riok.Mapperly" Version="3.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+{{- if is_local_nuget }}
+    <PackageReference Include="{{ project_name }}.Data" Version="1.0.0-local" />
+{{- else }}
+    <ProjectReference Include="..\{{ project_name }}.Data\{{ project_name }}.Data.csproj" />
+{{- end }}
+  </ItemGroup>
+
+</Project>

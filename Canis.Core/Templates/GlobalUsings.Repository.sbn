@@ -1,0 +1,6 @@
+global using Microsoft.EntityFrameworkCore;
+global using {{ project_name }}.Data.Context;
+global using {{ project_name }}.Data.Entities;
+global using {{ project_name }}.Domain.DTOs;
+global using {{ project_name }}.Domain.Interfaces;
+global using {{ project_name }}.Domain.Mappings;
